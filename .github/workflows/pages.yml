@@ -50,7 +50,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           repository: strzelcu/gmina-ozimek-dash
-          ref: 88315405fd1b19813f2cb9674ffe491bd4f52733
+          ref: bf36ab04dc5af80eb2f2384d6f54a5b28e4450c1
           path: dashboard-source
           persist-credentials: false
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
@@ -80,13 +80,26 @@ jobs:
           python3 -m venv "$RUNNER_TEMP/ozimek-khal"
           "$RUNNER_TEMP/ozimek-khal/bin/python" -m pip install 'khal==0.14.1'
           KHAL_BIN="$RUNNER_TEMP/ozimek-khal/bin/khal" npm run test:calendars --prefix dashboard
+      - name: Add the dashboard catalogue and legacy redirect to the site export
+        run: |
+          target="out${DASHBOARD_BASE_PATH}"
+          mkdir "$target" out/szczedrzyk
+          cp -a dashboard-source/dashboard/dist/. "$target"
+          cp dashboard-source/redirect/index.html out/szczedrzyk/index.html
+      - name: Preserve assets from previous dashboard releases
+        if: github.event_name != 'pull_request'
+        run: |
+          public_url="https://strzelcu.github.io${DASHBOARD_BASE_PATH}"
+          curl --fail --silent --show-error --retry 2 --max-time 15 "${public_url}szczedrzyk/?release-check=${GITHUB_RUN_ID}" -o "$RUNNER_TEMP/previous-dashboard.html"
+          node dashboard-source/dashboard/scripts/retain-release-assets.mjs "out${DASHBOARD_BASE_PATH}" "$public_url"
+          printf 'DASHBOARD_PREVIOUS_HTML=%s\n' "$RUNNER_TEMP/previous-dashboard.html" >> "$GITHUB_ENV"
       - name: Install Chromium for Playwright
         working-directory: dashboard-source/dashboard
         run: npx playwright install --with-deps --only-shell chromium
       - name: Test the locality dashboards
         id: responsive
         working-directory: dashboard-source
-        run: npm run test:responsive --prefix dashboard
+        run: DASHBOARD_PREVIEW_DIR="$GITHUB_WORKSPACE/out${DASHBOARD_BASE_PATH}" npm run test:responsive --prefix dashboard
       - name: Save browser test results on failure
         if: failure() && steps.responsive.outcome == 'failure'
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
@@ -94,12 +107,6 @@ jobs:
           name: dashboard-test-results-${{ github.run_attempt }}
           path: dashboard-source/dashboard/test-results/
           if-no-files-found: ignore
-      - name: Add the dashboard catalogue and legacy redirect to the site export
-        run: |
-          target="out${DASHBOARD_BASE_PATH}"
-          mkdir "$target" out/szczedrzyk
-          cp -a dashboard-source/dashboard/dist/. "$target"
-          cp dashboard-source/redirect/index.html out/szczedrzyk/index.html
       - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9
         if: github.event_name != 'pull_request'
         with:

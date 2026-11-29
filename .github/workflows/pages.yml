@@ -50,22 +50,18 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           repository: strzelcu/gmina-ozimek-dash
-          ref: 59b64822c8d834c14ad82eb618a5366197a20c57
+          ref: 08cc4de93868a2ea76ff6ea9d69ad79ce0ab8169
           path: dashboard-source
           persist-credentials: false
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
         with:
           node-version: '24'
           cache: npm
-          cache-dependency-path: |
-            dashboard-source/package-lock.json
-            dashboard-source/dashboard/package-lock.json
+          cache-dependency-path: dashboard-source/dashboard/package-lock.json
       - name: Install and validate the dashboards
         working-directory: dashboard-source
         run: |
-          npm ci
           npm ci --prefix dashboard
-          node --test tests/*.test.ts
           npm run check --prefix dashboard
       - name: Fetch dashboard data snapshots
         if: github.event_name != 'pull_request'

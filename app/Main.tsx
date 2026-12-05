@@ -1,3 +1,6 @@
+import type { Blog } from 'contentlayer/generated'
+import type { CoreContent } from 'pliny/utils/contentlayer'
+import GoldenThought from '@/components/GoldenThought'
 import Link from '@/components/Link'
 import Tag from '@/components/Tag'
 import siteMetadata from '@/data/siteMetadata'
@@ -6,14 +9,23 @@ import NewsletterForm from 'pliny/ui/NewsletterForm'
 
 const MAX_DISPLAY = 5
 
-export default function Home({ posts }) {
+interface HomeProps {
+  posts: CoreContent<Blog>[]
+  goldenThoughts: string[]
+}
+
+export default function Home({ posts, goldenThoughts }: HomeProps) {
   return (
     <>
       <div className="divide-y divide-gray-200 dark:divide-gray-700">
         <div className="space-y-2 pt-6 pb-8 md:space-y-5">
-          <h2 className="text-base leading-6 font-medium text-gray-500 dark:text-gray-400">
-            {siteMetadata.description}
-          </h2>
+          <p className="text-base leading-6 font-medium text-gray-500 dark:text-gray-400">
+            {goldenThoughts.length ? (
+              <GoldenThought thoughts={goldenThoughts} />
+            ) : (
+              siteMetadata.description
+            )}
+          </p>
         </div>
         <ul className="divide-y divide-gray-200 dark:divide-gray-700">
           {!posts.length && 'No posts found.'}

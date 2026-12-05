@@ -147,9 +147,18 @@ export const Authors = defineDocumentType(() => ({
   computedFields,
 }))
 
+const GoldenThoughtList = defineDocumentType(() => ({
+  name: 'GoldenThoughtList',
+  filePathPattern: 'golden-thoughts.yaml',
+  contentType: 'data',
+  fields: {
+    thoughts: { type: 'list', of: { type: 'string' }, required: true },
+  },
+}))
+
 export default makeSource({
   contentDirPath: 'data',
-  documentTypes: [Blog, Authors],
+  documentTypes: [Blog, Authors, GoldenThoughtList],
   mdx: {
     cwd: process.cwd(),
     remarkPlugins: [

@@ -15,5 +15,7 @@ export default function GoldenThought({ thoughts }: { thoughts: string[] }) {
     return () => cancelAnimationFrame(frame)
   }, [thoughts])
 
-  return <q className="whitespace-pre-line">{thoughts[selectedIndex] ?? thoughts[0]}</q>
+  return (
+    <q className="whitespace-pre-line [quotes:none]">{thoughts[selectedIndex] ?? thoughts[0]}</q>
+  )
 }

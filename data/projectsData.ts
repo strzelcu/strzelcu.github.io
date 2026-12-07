@@ -14,10 +14,10 @@ const projectsData: Project[] = [
     href: 'https://strzelcu.github.io/gmina-ozimek/',
   },
   {
-    title: 'MacBurner Pro',
+    title: 'MacBurner Live',
     description:
       'Przeglądarkowa gra zręcznościowa w stylu retro. Przeskakuj przeszkody i spalaj burgery w biegu.',
-    imgSrc: '/static/images/macburner-pro.jpg',
+    imgSrc: '/static/images/macburner-live.jpg',
     href: 'https://strzelcu.github.io/mac-burner/',
   },
 ]

@@ -21,22 +21,9 @@ export default function GoldenThought({ thoughts }: { thoughts: string[] }) {
   const selectedThought = selectedIndex === null ? undefined : thoughts[selectedIndex]
 
   return (
-    <span className="grid whitespace-pre-line [quotes:none]">
-      {/* Stack invisible copies so the tallest thought reserves the space. */}
-      {thoughts.map((thought, index) => (
-        <span
-          key={index}
-          aria-hidden="true"
-          className="col-start-1 row-start-1"
-          style={{ visibility: 'hidden' }}
-        >
-          {thought}
-        </span>
-      ))}
-      {selectedThought !== undefined && (
-        <q className="col-start-1 row-start-1">{selectedThought}</q>
-      )}
-      <noscript className="col-start-1 row-start-1">
+    <span className="block min-h-lh whitespace-pre-line [quotes:none]">
+      {selectedThought !== undefined && <q>{selectedThought}</q>}
+      <noscript>
         <q>{thoughts[0]}</q>
       </noscript>
     </span>

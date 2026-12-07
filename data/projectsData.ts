@@ -13,6 +13,13 @@ const projectsData: Project[] = [
     imgSrc: '/static/images/szczedrzyk-dash.png',
     href: 'https://strzelcu.github.io/gmina-ozimek/',
   },
+  {
+    title: 'MacBurner Pro',
+    description:
+      'Przeglądarkowa gra zręcznościowa w stylu retro. Przeskakuj przeszkody i spalaj burgery w biegu.',
+    imgSrc: '/static/images/macburner-pro.jpg',
+    href: 'https://strzelcu.github.io/mac-burner/',
+  },
 ]
 
 export default projectsData

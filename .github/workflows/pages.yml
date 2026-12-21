@@ -50,7 +50,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           repository: strzelcu/gmina-ozimek-dash
-          ref: 9f799a8493b9dca1d1279ec4f1e784dd32cd01d2
+          ref: c841b46db080738b3f6732a22203277b23a70cdb
           path: dashboard-source
           persist-credentials: false
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1

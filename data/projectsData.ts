@@ -20,6 +20,13 @@ const projectsData: Project[] = [
     imgSrc: '/static/images/macburner-live.jpg',
     href: 'https://strzelcu.github.io/mac-burner/',
   },
+  {
+    title: 'Karmnikowe perypetie',
+    description:
+      'Przez rok kamera Birdfy podglądała gości mojego karmnika. Zobacz, kto wpadał po ziarno, kto rozpychał się przy misce i kto zajrzał prosto w obiektyw.',
+    imgSrc: '/static/images/lovely-birds.webp',
+    href: 'https://strzelcu.github.io/lovely-birds/',
+  },
 ]
 
 export default projectsData

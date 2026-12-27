@@ -10,15 +10,24 @@ export default function NotFound() {
       </div>
       <div className="max-w-md">
         <p className="mb-4 text-xl leading-normal font-bold md:text-2xl">
-          Sorry we couldn't find this page.
+          Ups, nie udało się znaleźć tej strony.
         </p>
-        <p className="mb-8">But dont worry, you can find plenty of other things on our homepage.</p>
+        <p className="mb-8">Na stronie głównej znajdziesz najnowsze wpisy.</p>
         <Link
           href="/"
-          className="focus:shadow-outline-blue inline rounded-lg border border-transparent bg-blue-600 px-4 py-2 text-sm leading-5 font-medium text-white shadow-xs transition-colors duration-150 hover:bg-blue-700 focus:outline-hidden dark:hover:bg-blue-500"
+          className="focus:shadow-outline-blue inline-block rounded-lg border border-transparent bg-blue-600 px-4 py-2 text-sm leading-5 font-medium text-white shadow-xs transition-colors duration-150 hover:bg-blue-700 focus:outline-hidden dark:hover:bg-blue-500"
         >
-          Back to homepage
+          Wróć na stronę główną
         </Link>
+        <details className="mt-4 text-sm text-gray-600 dark:text-gray-400">
+          <summary className="w-fit cursor-pointer py-2 hover:underline">
+            Zajrzyj za stodołę
+          </summary>
+          <p className="mt-1">
+            <span aria-hidden="true">🐔</span> Kura zrobiła debugowanie. Wygrzebała trzy robaki, ale
+            strony nie znalazła.
+          </p>
+        </details>
       </div>
     </div>
   )

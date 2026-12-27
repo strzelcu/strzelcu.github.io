@@ -1,3 +1,4 @@
+import Image from '@/components/Image'
 import Link from '@/components/Link'
 
 export default function NotFound() {
@@ -10,17 +11,22 @@ export default function NotFound() {
         <p className="text-xl leading-normal font-bold md:text-2xl">
           Ups, nie udało się znaleźć tej strony.
         </p>
-        <details className="group text-sm">
-          <summary className="flex min-h-11 w-fit cursor-pointer list-none items-center gap-2 rounded-lg border border-amber-300 bg-amber-100 px-4 py-2 font-semibold text-amber-950 shadow-xs transition-colors hover:bg-amber-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-600 dark:border-amber-800 dark:bg-amber-950 dark:text-amber-100 dark:hover:bg-amber-900 [&::-webkit-details-marker]:hidden">
-            <span aria-hidden="true">🚪</span>
-            Zajrzyj za stodołę
-            <span aria-hidden="true" className="group-open:rotate-180">
-              ▾
+        <details className="group">
+          <summary className="block w-72 max-w-full cursor-pointer list-none rounded-lg ring-1 ring-gray-900/10 hover:ring-2 hover:ring-fuchsia-500 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-fuchsia-600 dark:ring-white/20 dark:hover:ring-fuchsia-400 [&::-webkit-details-marker]:hidden">
+            <span className="sr-only">Otwórz lub zamknij stodołę</span>
+            <span className="relative block aspect-[4/3] overflow-hidden rounded-lg">
+              <Image
+                src="/static/images/404-barn.webp"
+                alt=""
+                width={576}
+                height={864}
+                unoptimized
+                className="absolute inset-x-0 top-0 h-auto w-full group-open:top-auto group-open:bottom-0"
+              />
             </span>
           </summary>
-          <p className="mt-3 rounded-lg bg-amber-50 px-4 py-3 leading-relaxed text-amber-950 dark:bg-amber-950/60 dark:text-amber-100">
-            <span aria-hidden="true">🐔</span> Kura zrobiła debugowanie. Wygrzebała trzy robaki, ale
-            strony nie znalazła.
+          <p className="sr-only">
+            W środku krowa w różowych okularach gra na gramofonach pod kulą dyskotekową.
           </p>
         </details>
         <Link

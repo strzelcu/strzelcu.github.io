@@ -15,7 +15,7 @@ export default function NotFound() {
           <span className="sr-only">Otwórz lub zamknij stodołę</span>
           <span className="relative block aspect-[4/3] overflow-hidden rounded-lg">
             <Image
-              src="/static/images/404-barn.webp?v=tap"
+              src="/static/images/404-barn.webp?v=komputer"
               alt=""
               width={576}
               height={864}
@@ -24,9 +24,7 @@ export default function NotFound() {
             />
           </span>
         </summary>
-        <p className="sr-only">
-          W środku krowa w różowych okularach gra na gramofonach pod kulą dyskotekową.
-        </p>
+        <p className="sr-only">W środku krowa w różowych okularach siedzi przy komputerze.</p>
       </details>
       <Link
         href="/"
